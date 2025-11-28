@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eternal Union — Modern Redesign</title>
+  <meta name="description" content="Eternal Union — Transform Your Marriage From Struggle to Mastery (modern redesign)">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- Design: Gradient Modern (rounded cards, smooth animations) --- */
+    :root{
+      --bg:#0f1724;           /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      --accent-1: #7c3aed;     /* purple */
+      --accent-2: #06b6d4;     /* cyan */
+      --accent-grad: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      --gold: #d4af37;
+      --radius: 14px;
+      --container: 1180px;
+      --transition: 320ms cubic-bezier(.2,.9,.3,1);
+      font-synthesis: none;
+    }
+
+    *{box-sizing:border-box}
+    html{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;line-height:1.45}
+    body{margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent), radial-gradient(1000px 500px at 90% 90%, rgba(6,182,212,0.05), transparent), var(--bg);color:#e6eef6;-webkit-font-smoothing:antialiased}
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;height:auto}
+
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:12px;z-index:80;padding:18px 0}
+    .nav{display:flex;align-items:center;gap:24px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-family:Playfair Display,serif;font-weight:700;font-size:20px}
+    .brand .logo{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--accent-grad);box-shadow:0 6px 20px rgba(12,18,28,.5)}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{font-weight:600;color:var(--muted);padding:8px 10px;border-radius:10px;transition:var(--transition)}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.03);transform:translateY(-2px)}
+    .cta {display:flex;gap:12px;align-items:center}
+    .btn{border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;border:none}
+    .btn-primary{background:var(--accent-grad);color:white;box-shadow:0 8px 30px rgba(124,58,237,0.12)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .hamburger{display:none;background:none;border:0;color:var(--muted);font-size:20px}
+
+    /* Hero */
+    .hero{padding:80px 0 64px;display:grid;place-items:center}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:18px;padding:36px;box-shadow:0 14px 50px rgba(2,6,23,0.6);backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.03)}
+    .kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.08));color:var(--gold);font-weight:700;margin-bottom:14px}
+    h1{font-family:Playfair Display,serif;font-size:36px;margin:6px 0 12px}
+    p.lead{color:var(--muted);font-size:16px;margin-bottom:18px}
+
+    .hero-visual{border-radius:14px;overflow:hidden;height:100%;min-height:320px;display:grid;place-items:center}
+    .hero-visual .card{width:100%;height:100%;background:linear-gradient(135deg, rgba(124,58,237,0.12), rgba(6,182,212,0.08));display:flex;align-items:center;justify-content:center;border-radius:14px}
+    .hero-actions{display:flex;gap:12px;align-items:center}
+
+    /* Sections */
+    section{padding:56px 0}
+    h2.section-title{font-size:28px;text-align:center;margin-bottom:24px}
+    .grid{display:grid;gap:18px}
+
+    /* Problems */
+    .problems{grid-template-columns:repeat(2,1fr)}
+    .card-problem{background:var(--card);padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 30px rgba(2,6,23,0.6);transition:var(--transition)}
+    .card-problem:hover{transform:translateY(-6px)}
+    .card-problem .icon{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(124,58,237,0.16), rgba(6,182,212,0.08));font-size:20px;color:white;margin-bottom:12px}
+
+    /* Modules */
+    .modules{grid-template-columns:repeat(3,1fr)}
+    .module{padding:20px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .module .no{float:right;background:var(--glass);padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:700}
+
+    /* Transformation */
+    .transform-grid{display:grid;grid-template-columns:1fr 360px;gap:26px}
+    .before-after{display:flex;flex-direction:column;gap:14px}
+    .pill{padding:12px;border-radius:12px;background:rgba(255,255,255,0.02);border-left:4px solid rgba(255,255,255,0.03)}
+
+    /* Testimonials */
+    .carousel{position:relative}
+    .slides{display:flex;gap:18px;overflow:hidden}
+    .slide{min-width:100%;padding:26px;border-radius:14px;background:var(--card);box-shadow:0 12px 40px rgba(2,6,23,.6)}
+    .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+    .dot{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,0.06);cursor:pointer}
+    .dot.active{background:var(--accent-2)}
+
+    /* Instructor */
+    .instructor-grid{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:center}
+    .avatar{border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(2,6,23,.6);}
+
+    /* Bonuses / Pricing */
+    .bonus-list{display:flex;flex-direction:column;gap:12px}
+    .value-stack{padding:18px;border-radius:14px;background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(6,182,212,0.04));text-align:center}
+
+    .pricing{grid-template-columns:repeat(3,1fr)}
+    .pricing-card{padding:20px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03);transition:var(--transition)}
+    .pricing-card.featured{transform:scale(1.03);background:linear-gradient(135deg, rgba(124,58,237,0.12), rgba(6,182,212,0.08));}
+    .badge{background:var(--gold);color:#0b1220;padding:6px 10px;border-radius:999px;display:inline-block;font-weight:700;margin-bottom:10px}
+
+    /* FAQ */
+    .faq-item{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:var(--card)}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;padding:14px;cursor:pointer}
+    .faq-a{padding:0 14px 14px;max-height:0;overflow:hidden;transition:var(--transition)}
+    .faq-item.open .faq-a{max-height:300px}
+
+    /* Final CTA & Footer */
+    .final-cta{background:var(--card);padding:28px;border-radius:14px;text-align:center;border:1px solid rgba(255,255,255,0.04)}
+
+    footer{padding:40px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03)}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+
+    /* Responsive */
+    @media (max-width:1100px){.modules{grid-template-columns:repeat(2,1fr)}.problems{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr 360px}}
+    @media (max-width:780px){nav ul{display:none}.hamburger{display:block}.hero-grid{grid-template-columns:1fr}.transform-grid{grid-template-columns:1fr}.instructor-grid{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}.modules{grid-template-columns:1fr}.slides{overflow-x:auto}}
+
+    /* small tweaks */
+    .muted{color:var(--muted)}
+    .mb{margin-bottom:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"><i class="fas fa-gem"></i></div>
+        Eternal Union
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#solution">The Solution</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#testimonials">Stories</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="cta">
+        <button class="btn btn-ghost">Sign In</button>
+        <a href="#pricing" class="btn btn-primary">Enroll Now</a>
+        <button class="hamburger" aria-label="menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="kicker">Proven • Transformative</div>
+          <h1>Transform Your Marriage From <span style="background:linear-gradient(90deg,#fff,rgba(255,255,255,0.6));-webkit-background-clip:text;color:transparent">Struggle</span> to <span style="background:var(--accent-grad);-webkit-background-clip:text;color:transparent">Mastery</span></h1>
+          <p class="lead">A complete system that teaches you how to communicate, rebuild trust, and ignite lasting intimacy — designed for busy couples who want real change.</p>
+
+          <div class="hero-actions">
+            <a href="#pricing" class="btn btn-primary">Start Your Transformation</a>
+            <a href="#modules" class="btn btn-ghost">See What's Inside</a>
+          </div>
+
+          <div style="margin-top:20px;color:var(--muted);font-size:14px">Trusted by <strong>10,000+</strong> couples worldwide • 30-day money-back guarantee</div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="card" aria-hidden>
+            <!-- decorative illustration placeholder -->
+            <svg width="320" height="260" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="couple illustration">
+              <rect width="320" height="260" rx="12" fill="url(#g)"/>
+              <defs>
+                <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.32"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0.28"/></linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="container">
+      <div style="display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px"><div style="font-size:20px;background:var(--accent-grad);padding:8px;border-radius:10px"><i class="fas fa-star"></i></div><div class="muted">5.0 — Rated by thousands of couples</div></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <img alt="logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='28'><rect width='90' height='28' rx='6' fill='%23ffffff' opacity='0.05'/><text x='45' y='18' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-size='12'>Forbes</text></svg>"/>
+          <img alt="logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='28'><rect width='90' height='28' rx='6' fill='%23ffffff' opacity='0.05'/><text x='45' y='18' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-size='12'>TIME</text></svg>"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problems -->
+    <section id="problem">
+      <div class="container">
+        <h2 class="section-title">Does This Sound Familiar?</h2>
+        <div class="grid problems">
+          <div class="card-problem">
+            <div class="icon"><i class="fas fa-comment-slash"></i></div>
+            <h3 class="mb">Communication Breakdown</h3>
+            <p class="muted">Conversations feel like walking on eggshells, with important topics avoided to prevent arguments.</p>
+          </div>
+          <div class="card-problem">
+            <div class="icon"><i class="fas fa-fire"></i></div>
+            <h3 class="mb">Constant Conflict</h3>
+            <p class="muted">Small disagreements escalate into major conflicts, leaving both partners feeling misunderstood and resentful.</p>
+          </div>
+          <div class="card-problem">
+            <div class="icon"><i class="fas fa-heart-broken"></i></div>
+            <h3 class="mb">Emotional Distance</h3>
+            <p class="muted">You feel disconnected despite being together, living more like roommates than passionate partners.</p>
+          </div>
+          <div class="card-problem">
+            <div class="icon"><i class="fas fa-history"></i></div>
+            <h3 class="mb">Past Hurts Resurfacing</h3>
+            <p class="muted">Old arguments and disappointments keep coming up, preventing true healing and moving forward.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution -->
+    <section id="solution">
+      <div class="container">
+        <h2 class="section-title">The Path to Relationship Mastery</h2>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;align-items:center">
+          <div>
+            <div class="card-problem">
+              <div class="kicker">Eternal Union Method</div>
+              <h3 class="mb">A complete system that addresses root causes, not just symptoms.</h3>
+              <p class="muted">After working with thousands of couples, we’ve identified the precise patterns that separate thriving relationships from struggling ones. This is a comprehensive system that teaches new habits, emotional skills, and rituals that last.</p>
+              <div style="margin-top:12px"><a href="#modules" class="btn btn-primary">See What's Inside</a></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card-problem">
+              <h4 class="mb">What makes this different?</h4>
+              <ul class="muted" style="margin:0;padding-left:18px">
+                <li>Proven frameworks used with 10,000+ couples</li>
+                <li>Actionable practices (not only theory)</li>
+                <li>Lifetime access + community support</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules -->
+    <section id="modules">
+      <div class="container">
+        <h2 class="section-title">What You'll Master</h2>
+        <div class="grid modules">
+          <div class="module">
+            <div class="no">01</div>
+            <h4>Conflict Resolution Without Escalation</h4>
+            <p class="muted">Learn the art of navigating disagreements without damaging your connection.</p>
+          </div>
+          <div class="module">
+            <div class="no">02</div>
+            <h4>Rebuilding Trust After Betrayal</h4>
+            <p class="muted">Step-by-step process to heal from broken promises or infidelity.</p>
+          </div>
+          <div class="module">
+            <div class="no">03</div>
+            <h4>Igniting Physical & Emotional Intimacy</h4>
+            <p class="muted">Reconnect on all levels with techniques that restore passion and vulnerability.</p>
+          </div>
+          <div class="module">
+            <div class="no">04</div>
+            <h4>Creating Shared Vision & Values</h4>
+            <p class="muted">Align your life goals and create a unified direction that brings meaning.</p>
+          </div>
+          <div class="module">
+            <div class="no">05</div>
+            <h4>Mastering Emotional Intelligence</h4>
+            <p class="muted">Understand and regulate emotions while becoming attuned to your partner's inner world.</p>
+          </div>
+          <div class="module">
+            <div class="no">06</div>
+            <h4>Building Resilience Against Future Challenges</h4>
+            <p class="muted">Create systems and habits that protect your relationship from life's stresses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transformation -->
+    <section id="transformation">
+      <div class="container">
+        <h2 class="section-title">The Transformation</h2>
+        <div class="transform-grid">
+          <div>
+            <div class="before-after">
+              <div class="pill">
+                <h4 class="mb" style="color:#ffb6c1">Before Eternal Union</h4>
+                <ul class="muted" style="padding-left:18px;margin:0">
+                  <li>Walking on eggshells to avoid conflict</li>
+                  <li>Feeling misunderstood and alone</li>
+                  <li>Lack of physical and emotional intimacy</li>
+                </ul>
+              </div>
+
+              <div class="pill">
+                <h4 class="mb" style="color:var(--gold)">After Eternal Union</h4>
+                <ul class="muted" style="padding-left:18px;margin:0">
+                  <li>Confidently navigating difficult conversations</li>
+                  <li>Feeling deeply understood and connected</li>
+                  <li>Renewed passion and emotional intimacy</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card-problem">
+              <h3 class="mb">Ready for Your Transformation?</h3>
+              <p class="muted">Join thousands of couples who turned their relationship around using the Eternal Union Method.</p>
+              <div style="margin-top:12px"><a href="#pricing" class="btn btn-primary">I Want This Transformation</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Success Stories</h2>
+        <div class="carousel">
+          <div class="slides" id="slides">
+            <div class="slide">
+              <p class="muted">"We were on the brink of divorce after 12 years. In just 8 weeks, we went from barely speaking to falling in love again. This program saved our marriage."</p>
+              <div style="display:flex;gap:12px;align-items:center;margin-top:12px"><div style="width:56px;height:56px;border-radius:12px;background:var(--accent-grad);display:grid;place-items:center;color:#fff">MJ</div><div><strong>Michael & Jessica</strong><div class="muted">Married 12 years</div></div></div>
+            </div>
+
+            <div class="slide">
+              <p class="muted">"The communication techniques alone were worth the investment. After years of constant arguments, we now have peace and connection in our home."</p>
+              <div style="display:flex;gap:12px;align-items:center;margin-top:12px"><div style="width:56px;height:56px;border-radius:12px;background:var(--accent-grad);display:grid;place-items:center;color:#fff">RD</div><div><strong>Robert & Danielle</strong><div class="muted">Married 5 years</div></div></div>
+            </div>
+
+            <div class="slide">
+              <p class="muted">"I was skeptical, but the intimacy module completely transformed our physical connection. We feel like newlyweds again."</p>
+              <div style="display:flex;gap:12px;align-items:center;margin-top:12px"><div style="width:56px;height:56px;border-radius:12px;background:var(--accent-grad);display:grid;place-items:center;color:#fff">TS</div><div><strong>Thomas & Sarah</strong><div class="muted">Married 15 years</div></div></div>
+            </div>
+          </div>
+
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructor -->
+    <section id="instructor">
+      <div class="container">
+        <h2 class="section-title">Your Guide to Relationship Mastery</h2>
+        <div class="instructor-grid">
+          <div class="avatar"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='320'><rect width='280' height='320' rx='12' fill='%230b1220'/><circle cx='140' cy='120' r='60' fill='%23d4af37'/></svg>" alt="instructor"></div>
+          <div>
+            <h3>Dr. Elena Rodriguez</h3>
+            <p class="muted">With over 15 years of experience as a clinical psychologist and relationship expert, Dr. Rodriguez has dedicated her career to understanding what makes relationships thrive.</p>
+            <ul class="muted" style="padding-left:18px;margin:8px 0">
+              <li>PhD in Clinical Psychology — Stanford University</li>
+              <li>Author of bestselling books on relationships</li>
+              <li>Featured expert on national media</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bonuses -->
+    <section id="bonuses">
+      <div class="container">
+        <h2 class="section-title">Everything You Get When You Enroll</h2>
+        <div style="display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:start">
+          <div>
+            <div class="bonus-list">
+              <div class="card-problem">
+                <h4>The Eternal Union Master Course</h4>
+                <p class="muted">12 modules, 40+ video lessons, workbooks and exercises. <strong class="muted">Value: $2,497</strong></p>
+              </div>
+              <div class="card-problem">
+                <h4>Private Community Access</h4>
+                <p class="muted">Exclusive members-only community. <strong class="muted">Value: $497</strong></p>
+              </div>
+              <div class="card-problem">
+                <h4>Monthly Group Coaching Calls</h4>
+                <p class="muted">Live Q&A sessions with Dr. Rodriguez. <strong class="muted">Value: $1,997</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="value-stack">
+              <h3>Total Value <div style="font-size:28px;color:#fff;margin-top:6px">$5,288</div></h3>
+              <div style="margin-top:10px;color:var(--muted)">Today's Investment <div style="font-size:28px;color:#fff;margin-top:8px">$997</div></div>
+              <div style="margin-top:12px"><a href="#pricing" class="btn btn-primary">Enroll Now & Save</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">Invest in Your Marriage Today</h2>
+        <div class="grid pricing">
+          <div class="pricing-card">
+            <h4>Self-Study</h4>
+            <div style="font-size:28px;font-weight:700;margin:10px 0">$997</div>
+            <p class="muted">One-time payment</p>
+            <ul class="muted" style="padding-left:18px;margin-top:10px">
+              <li>Eternal Union Master Course</li>
+              <li>Private Community Access</li>
+              <li>Communication Toolkit</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn btn-ghost" href="#">Select Plan</a></div>
+          </div>
+
+          <div class="pricing-card featured">
+            <div class="badge">Most Popular</div>
+            <h4>Complete Program</h4>
+            <div style="font-size:28px;font-weight:700;margin:10px 0">$1,497</div>
+            <p class="muted">One-time payment</p>
+            <ul class="muted" style="padding-left:18px;margin-top:10px">
+              <li>Everything in Self-Study</li>
+              <li>6 Months Group Coaching</li>
+              <li>Priority Email Support</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn btn-primary" href="#">Select Plan</a></div>
+          </div>
+
+          <div class="pricing-card">
+            <h4>Payment Plan</h4>
+            <div style="font-size:28px;font-weight:700;margin:10px 0">3 x $599</div>
+            <p class="muted">Total $1,797</p>
+            <ul class="muted" style="padding-left:18px;margin-top:10px">
+              <li>Everything in Complete Program</li>
+              <li>Spread over 3 months</li>
+              <li>30-day money-back guarantee</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn btn-ghost" href="#">Select Plan</a></div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:18px;color:var(--muted)">
+          <div style="display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)"><i class="fas fa-shield-alt"></i><span>30-Day Money-Back Guarantee</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div style="max-width:900px;margin:0 auto;display:grid;gap:12px">
+          <div class="faq-item">
+            <div class="faq-q"><strong>What if my partner won't participate?</strong><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p class="muted">Many participants start the program alone and still experience significant transformation...</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><strong>How much time does the program require?</strong><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p class="muted">About 2-3 hours per week for the core lessons and exercises. Self-paced.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section>
+      <div class="container">
+        <div class="final-cta">
+          <div class="kicker">Limited Time</div>
+          <h2>Your Marriage Deserves This</h2>
+          <p class="muted">You have a 30-day money-back guarantee and lifetime access. Start now and transform your relationship.</p>
+          <div style="margin-top:12px"><a href="#pricing" class="btn btn-primary">Enroll Now — Start in 2 minutes</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:42px;height:42px;border-radius:10px;background:var(--accent-grad);display:grid;place-items:center"><i class="fas fa-gem"></i></div><strong>Eternal Union</strong></div>
+        <div class="muted">Helping couples create extraordinary relationships through proven methods and transformative education.</div>
+      </div>
+      <div>
+        <h4>Program</h4>
+        <ul style="list-style:none;padding:0;margin:0" class="muted">
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#solution">The Solution</a></li>
+          <li><a href="#modules">Curriculum</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul style="list-style:none;padding:0;margin:0" class="muted">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding-top:18px;border-top:1px solid rgba(255,255,255,0.02);" class="container muted">&copy; 2025 Eternal Union — All rights reserved</div>
+  </footer>
+
+  <script>
+    // Simple interactions: mobile menu, testimonials carousel, FAQ
+    document.querySelector('.hamburger')?.addEventListener('click', ()=>{
+      const ul = document.querySelector('nav ul');
+      if(!ul) return;
+      ul.style.display = ul.style.display === 'flex' ? 'none' : 'flex';
+      ul.style.flexDirection = 'column';
+      ul.style.background = 'transparent';
+      ul.style.position = 'absolute';
+      ul.style.right = '20px';
+      ul.style.top = '72px';
+      ul.style.padding = '12px';
+      ul.style.borderRadius = '12px';
+    });
+
+    // Testimonials: dots + slide logic
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const container = document.getElementById('slides');
+      const dotsWrap = document.getElementById('dots');
+      let idx = 0;
+      if(!container || slides.length===0) return;
+      slides.forEach((s,i)=>{
+        const d = document.createElement('div'); d.className='dot'; if(i===0) d.classList.add('active'); d.addEventListener('click', ()=>{ idx=i; update(); }); dotsWrap.appendChild(d);
+      });
+      function update(){
+        container.scrollTo({left: idx*container.offsetWidth, behavior:'smooth'});
+        document.querySelectorAll('.dot').forEach((d,i)=> d.classList.toggle('active', i===idx));
+      }
+      setInterval(()=>{ idx = (idx+1)%slides.length; update(); },4500);
+      window.addEventListener('resize', update);
+    })();
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      item.querySelector('.faq-q').addEventListener('click', ()=>{
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
